@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  api:
+    build: ./api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./api:/app
+      - model_cache:/root/.cache/huggingface
+    env_file:
+      - ./docker/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  client:
+    build: ./client
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./client/src:/app/src
+    environment:
+      - VITE_API_URL=ws://localhost:8000
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  model_cache:
+    driver: local

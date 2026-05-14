@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.env
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Models / cache (don't commit model weights)
+*.bin
+*.safetensors
+*.gguf
+hf_cache/
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

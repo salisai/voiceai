@@ -1,0 +1,83 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f0f0f;
+  color: #e8e8e8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 680px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem 6rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #222;
+  margin-bottom: 1rem;
+}
+
+h1 { font-size: 1.1rem; font-weight: 500; }
+
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #444; margin-left: auto; }
+.dot.on { background: #4ade80; }
+.conn-label { font-size: 12px; color: #666; }
+
+.messages { flex: 1; display: flex; flex-direction: column; gap: 12px; padding-bottom: 1rem; }
+
+.bubble { padding: 10px 14px; border-radius: 12px; max-width: 85%; }
+.bubble.user { align-self: flex-end; background: #1e3a5f; }
+.bubble.assistant { align-self: flex-start; background: #1c1c1c; border: 1px solid #2a2a2a; }
+.bubble.live { opacity: 0.6; }
+.role { font-size: 11px; font-weight: 500; color: #888; display: block; margin-bottom: 4px; }
+.bubble p { font-size: 14px; line-height: 1.6; }
+
+.status-bar {
+  text-align: center;
+  font-size: 13px;
+  color: #888;
+  padding: 8px;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.controls {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 680px;
+  padding: 1rem;
+  background: #0f0f0f;
+  border-top: 1px solid #1a1a1a;
+}
+
+.mic-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: #e8e8e8;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.mic-btn:hover:not(:disabled) { background: #222; border-color: #444; }
+.mic-btn.active { background: #1e3a5f; border-color: #2563eb; color: #93c5fd; }
+.mic-btn:disabled { opacity: 0.4; cursor: not-allowed; }
